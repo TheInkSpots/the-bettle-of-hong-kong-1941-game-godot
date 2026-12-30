@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "mission_02_shing_mun_redoubt",
+  "weapons": {
+    "lee_enfield_no1_mk3": {
+      "name": { "en": "Lee-Enfield No.1 Mk III", "zh-HK": "李-恩菲爾德步槍" },
+      "damage_per_shot": 18.0,
+      "suppression_per_shot": 8.0,
+      "range_m": 85.0,
+      "fire_interval_sec": 1.35,
+      "accuracy": 0.62
+    },
+    "bren_lmg": {
+      "name": { "en": "Bren Light Machine Gun", "zh-HK": "布倫輕機槍" },
+      "damage_per_shot": 14.0,
+      "suppression_per_shot": 18.0,
+      "range_m": 100.0,
+      "fire_interval_sec": 0.45,
+      "accuracy": 0.52
+    },
+    "vickers_303_mmg": {
+      "name": { "en": "Vickers .303 Medium Machine Gun", "zh-HK": "維克斯重機槍" },
+      "damage_per_shot": 16.0,
+      "suppression_per_shot": 34.0,
+      "range_m": 125.0,
+      "min_pillbox_depression_m": 18.0,
+      "fire_interval_sec": 0.25,
+      "accuracy": 0.58
+    },
+    "arisaka_type38": {
+      "name": { "en": "Arisaka Type 38 Rifle", "zh-HK": "三八式步槍" },
+      "damage_per_shot": 17.0,
+      "suppression_per_shot": 7.5,
+      "range_m": 80.0,
+      "fire_interval_sec": 1.4,
+      "accuracy": 0.58
+    },
+    "type96_lmg": {
+      "name": { "en": "Type 96 Light Machine Gun", "zh-HK": "九六式輕機槍" },
+      "damage_per_shot": 13.0,
+      "suppression_per_shot": 22.0,
+      "range_m": 95.0,
+      "fire_interval_sec": 0.42,
+      "accuracy": 0.50
+    },
+    "type89_knee_mortar": {
+      "name": { "en": "Type 89 Grenade Discharger", "zh-HK": "八九式擲彈筒" },
+      "damage_per_shot": 32.0,
+      "suppression_per_shot": 45.0,
+      "range_m": 115.0,
+      "fire_interval_sec": 4.2,
+      "accuracy": 0.48,
+      "splash_radius_m": 7.5
+    }
+  },
+  "units": [
+    {
+      "id": "uk_royal_scots_rifle_sec",
+      "faction": "allied",
+      "name": {
+        "en": "2nd Royal Scots - Rifle Section",
+        "zh-HK": "皇家蘇格蘭團第二營 — 步槍班"
+      },
+      "model_glb": "res://assets/models/soldier_royal_scots.glb",
+      "squad_size": 8,
+      "stats": {
+        "hp_per_model": 100.0,
+        "move_speed_mps": 3.2,
+        "sprint_multiplier": 1.45,
+        "vision_radius_night_m": 28.0,
+        "hearing_radius_m": 45.0,
+        "suppression_threshold": 100.0,
+        "pin_threshold": 200.0,
+        "stamina_max": 100.0
+      },
+      "weapons": [
+        { "weapon_id": "lee_enfield_no1_mk3", "count": 7 },
+        { "weapon_id": "bren_lmg", "count": 1 }
+      ],
+      "garrison_rules": {
+        "can_mount_pillbox": true,
+        "pillbox_arc_degrees": 100.0,
+        "min_depression_range_m": 18.0
+      },
+      "abilities": ["throw_mills_bomb", "repair_phone_line", "enter_tunnel"],
+      "historical_dossier_id": "dossier_royal_scots_a_co"
+    },
+    {
+      "id": "uk_vickers_mg_team",
+      "faction": "allied",
+      "name": {
+        "en": "Vickers Medium Machine Gun Team",
+        "zh-HK": "維克斯重機槍組"
+      },
+      "model_glb": "res://assets/models/soldier_royal_scots.glb",
+      "squad_size": 3,
+      "stats": {
+        "hp_per_model": 100.0,
+        "move_speed_mps": 2.1,
+        "sprint_multiplier": 1.2,
+        "vision_radius_night_m": 35.0,
+        "hearing_radius_m": 40.0,
+        "suppression_threshold": 120.0,
+        "pin_threshold": 220.0,
+        "stamina_max": 100.0
+      },
+      "weapons": [
+        { "weapon_id": "vickers_303_mmg", "count": 1 },
+        { "weapon_id": "lee_enfield_no1_mk3", "count": 2 }
+      ],
+      "garrison_rules": {
+        "can_mount_pillbox": true,
+        "pillbox_arc_degrees": 100.0,
+        "min_depression_range_m": 18.0
+      },
+      "abilities": ["enter_tunnel"],
+      "historical_dossier_id": "dossier_pb401_garrison"
+    },
+    {
+      "id": "ija_228_assault_scouts",
+      "faction": "ija",
+      "name": {
+        "en": "228th Regiment - Night Assault Scouts",
+        "zh-HK": "日軍第228聯隊 — 夜襲偵察隊"
+      },
+      "model_glb": "res://assets/models/soldier_ija_228.glb",
+      "squad_size": 10,
+      "stats": {
+        "hp_per_model": 95.0,
+        "move_speed_mps": 3.5,
+        "stealth_crawl_speed_mps": 1.4,
+        "sprint_multiplier": 1.35,
+        "vision_radius_night_m": 34.0,
+        "hearing_radius_m": 42.0,
+        "suppression_threshold": 130.0,
+        "pin_threshold": 240.0,
+        "stamina_max": 100.0
+      },
+      "weapons": [
+        { "weapon_id": "arisaka_type38", "count": 8 },
+        { "weapon_id": "type96_lmg", "count": 1 },
+        { "weapon_id": "type89_knee_mortar", "count": 1 }
+      ],
+      "abilities": ["cut_barbed_wire", "grenade_vent_shaft", "satchel_charge_pb"],
+      "historical_dossier_id": "dossier_ija_228_doi"
+    }
+  ],
+  "initial_deployments": {
+    "allied": [
+      { "callsign": "A-1 Royal Scots", "unit_id": "uk_royal_scots_rifle_sec", "garrison_id": "OP-01" },
+      { "callsign": "A-2 Royal Scots", "unit_id": "uk_royal_scots_rifle_sec", "offset_from": "OP-01", "offset": [22.0, -28.0] },
+      { "callsign": "A-3 Royal Scots", "unit_id": "uk_royal_scots_rifle_sec", "offset_from": "PB-402", "offset": [12.0, 18.0] },
+      { "callsign": "MG-401a Vickers", "unit_id": "uk_vickers_mg_team", "garrison_id": "PB-401a" },
+      { "callsign": "MG-401b Vickers", "unit_id": "uk_vickers_mg_team", "garrison_id": "PB-401b" },
+      { "callsign": "MG-402 Vickers", "unit_id": "uk_vickers_mg_team", "garrison_id": "PB-402" },
+      { "callsign": "MG-400 Vickers", "unit_id": "uk_vickers_mg_team", "garrison_id": "PB-400" },
+      { "callsign": "MG-403 Vickers", "unit_id": "uk_vickers_mg_team", "garrison_id": "PB-403" }
+    ],
+    "ija_waves": [
+      { "callsign": "228-1 Scouts (North Gully)", "unit_id": "ija_228_assault_scouts", "spawn_xz": [35.0, -165.0], "delay_sec": 2.0 },
+      { "callsign": "228-2 Scouts (Dam Flank)", "unit_id": "ija_228_assault_scouts", "spawn_xz": [175.0, -140.0], "delay_sec": 8.0 },
+      { "callsign": "228-3 Scouts (West Spur)", "unit_id": "ija_228_assault_scouts", "spawn_xz": [-165.0, -70.0], "delay_sec": 18.0 },
+      { "callsign": "228-4 Scouts (East Ravine)", "unit_id": "ija_228_assault_scouts", "spawn_xz": [195.0, 45.0], "delay_sec": 35.0 }
+    ]
+  }
+}

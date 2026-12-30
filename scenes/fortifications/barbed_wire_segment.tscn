@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/fortifications/barbed_wire_segment.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/barbed_wire_segment.glb" id="2_glb"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_AlertRing"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.28, 0.18, 0.85)
+
+[sub_resource type="TorusMesh" id="Mesh_AlertRing"]
+inner_radius = 1.8
+outer_radius = 2.4
+rings = 16
+ring_segments = 6
+
+[sub_resource type="BoxShape3D" id="Shape_Wire"]
+size = Vector3(10.0, 2.2, 2.8)
+
+[node name="BarbedWireSegment" type="Node3D" groups=["barbed_wire"]]
+script = ExtResource("1_script")
+
+[node name="Visual" parent="." instance=ExtResource("2_glb")]
+
+[node name="BreachAlertRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+visible = false
+mesh = SubResource("Mesh_AlertRing")
+surface_material_override/0 = SubResource("Mat_AlertRing")
+
+[node name="SlowArea" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlowArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_Wire")
+
+[node name="NavLink" type="NavigationLink3D" parent="."]
+navigation_layers = 2
+start_position = Vector3(0, 0.2, -2.5)
+end_position = Vector3(0, 0.2, 2.5)
+travel_cost = 6.0

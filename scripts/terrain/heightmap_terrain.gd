@@ -2,9 +2,13 @@
 class_name HeightmapTerrain
 extends Node3D
 ## Loads a 16-bit little-endian .r16 heightmap + terrain metadata JSON and builds
-## both a vertex-colored 3D terrain ArrayMesh and a Jolt-compatible HeightMapShape3D collider.
+## a world-space triplanar shaded 3D terrain ArrayMesh, realistic Shing Mun Reservoir
+## water basin mesh, and a Jolt-compatible HeightMapShape3D collider.
 
 signal terrain_built
+
+const TERRAIN_SHADER: Shader = preload("res://assets/shaders/terrain_triplanar.gdshader")
+const WATER_SHADER: Shader = preload("res://assets/shaders/reservoir_water.gdshader")
 
 @export_file("*.json") var meta_path: String = "res://data/maps/shing_mun_terrain_meta.json"
 @export_file("*.r16") var r16_path: String = "res://assets/terrain/shing_mun_heightmap_513.r16"
@@ -23,6 +27,7 @@ var origin_northing: float = 826400.0
 
 var _heights: PackedFloat32Array = PackedFloat32Array()
 var _mesh_instance: MeshInstance3D = null
+var _water_instance: MeshInstance3D = null
 var _static_body: StaticBody3D = null
 var _collision_shape: CollisionShape3D = null
 
@@ -39,6 +44,7 @@ func build_terrain() -> bool:
 
 	_ensure_child_nodes()
 	_build_visual_mesh()
+	_build_reservoir_water_mesh()
 	_build_collider()
 	terrain_built.emit()
 	return true
@@ -121,6 +127,12 @@ func _ensure_child_nodes() -> void:
 		_mesh_instance.name = "TerrainMesh"
 		add_child(_mesh_instance)
 
+	_water_instance = get_node_or_null("ShingMunReservoirWater") as MeshInstance3D
+	if _water_instance == null:
+		_water_instance = MeshInstance3D.new()
+		_water_instance.name = "ShingMunReservoirWater"
+		add_child(_water_instance)
+
 	_static_body = get_node_or_null("TerrainBody") as StaticBody3D
 	if _static_body == null:
 		_static_body = StaticBody3D.new()
@@ -145,14 +157,12 @@ func _build_visual_mesh() -> void:
 
 	var verts: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
-	var colors: PackedColorArray = PackedColorArray()
 	var uvs: PackedVector2Array = PackedVector2Array()
 	verts.resize(vert_count)
 	normals.resize(vert_count)
-	colors.resize(vert_count)
 	uvs.resize(vert_count)
 
-	# First pass: positions & UVs
+	var res_y: float = reservoir_elevation_m if use_absolute_hkpd_y else (reservoir_elevation_m - min_elevation_m)
 	for gz in grid_n:
 		var sz: int = mini(gz * stride, source_res - 1)
 		var world_z: float = -half + float(gz) * step_m
@@ -162,12 +172,12 @@ func _build_visual_mesh() -> void:
 			var world_x: float = -half + float(gx) * step_m
 			var idx: int = gz * grid_n + gx
 			var h: float = _heights[sz * source_res + sx]
+			# Gently depress the flat 182m reservoir lakebed by 2.2m so Beer's Law water depth works!
+			if world_z < reservoir_max_z and absf(h - res_y) < 0.45 and absf(world_x) < 220.0:
+				h -= 2.2
 			verts[idx] = Vector3(world_x, h, world_z)
 			uvs[idx] = Vector2(float(gx) / float(grid_n - 1), uv_v)
 
-	# Second pass: central-difference normals & December Hong Kong hillside vertex colors
-	var base_y: float = min_elevation_m if use_absolute_hkpd_y else 0.0
-	var res_y: float = reservoir_elevation_m if use_absolute_hkpd_y else (reservoir_elevation_m - min_elevation_m)
 	for gz in grid_n:
 		var zm: int = maxi(0, gz - 1)
 		var zp: int = mini(grid_n - 1, gz + 1)
@@ -179,11 +189,8 @@ func _build_visual_mesh() -> void:
 			var idx: int = gz * grid_n + gx
 			var dh_dx: float = (verts[gz * grid_n + xp].y - verts[gz * grid_n + xm].y) / dx_m
 			var dh_dz: float = (verts[zp * grid_n + gx].y - verts[zm * grid_n + gx].y) / dz_m
-			var nrm: Vector3 = Vector3(-dh_dx, 1.0, -dh_dz).normalized()
-			normals[idx] = nrm
-			colors[idx] = _terrain_vertex_color(verts[idx], nrm, base_y, res_y)
+			normals[idx] = Vector3(-dh_dx, 1.0, -dh_dz).normalized()
 
-	# Indices (counter-clockwise winding when viewed from +Y)
 	var quad_count: int = (grid_n - 1) * (grid_n - 1)
 	var indices: PackedInt32Array = PackedInt32Array()
 	indices.resize(quad_count * 6)
@@ -208,53 +215,86 @@ func _build_visual_mesh() -> void:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
 
 	var arr_mesh := ArrayMesh.new()
 	arr_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.92
-	mat.metallic = 0.0
+	var mat := ShaderMaterial.new()
+	mat.shader = TERRAIN_SHADER
+	mat.set_shader_parameter("min_elevation_m", min_elevation_m if use_absolute_hkpd_y else 0.0)
+	mat.set_shader_parameter("height_scale_m", height_scale_m)
 	_mesh_instance.mesh = arr_mesh
 	_mesh_instance.material_override = mat
 	_mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
-func _terrain_vertex_color(pos: Vector3, normal: Vector3, base_y: float, res_y: float) -> Color:
-	var slope_deg: float = rad_to_deg(acos(clampf(normal.y, -1.0, 1.0)))
-	# Flat Shing Mun Reservoir surface on northern edge
-	if pos.z < reservoir_max_z and absf(pos.y - res_y) < 0.75 and slope_deg < 2.5:
-		return Color(0.11, 0.21, 0.28)
+func _build_reservoir_water_mesh() -> void:
+	## Conforms a subdivided water surface mesh strictly to the 182m Shing Mun Reservoir basin
+	## along the northern edge so Beer's Law depth + shore foam never flood the side valleys.
+	var res_y: float = reservoir_elevation_m if use_absolute_hkpd_y else (reservoir_elevation_m - min_elevation_m)
+	var water_y: float = res_y + 0.15
+	var nx: int = 80
+	var nz: int = 44
+	var x_min: float = -220.0
+	var x_max: float = 220.0
+	var z_min: float = -300.0
+	var z_max: float = -96.0
 
-	var t: float = clampf((pos.y - base_y) / maxf(1.0, height_scale_m), 0.0, 1.0)
-	# Subtropical December Hong Kong hillside palette: dark scrub gullies -> muted dry ridge grass -> granite scree
-	var col_valley := Color(0.17, 0.25, 0.16)
-	var col_scrub := Color(0.25, 0.32, 0.19)
-	var col_ridge := Color(0.39, 0.37, 0.26)
-	var col_summit := Color(0.47, 0.44, 0.35)
-	var col_rock := Color(0.34, 0.33, 0.31)
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
 
-	var c: Color
-	if t < 0.35:
-		c = col_valley.lerp(col_scrub, t / 0.35)
-	elif t < 0.72:
-		c = col_scrub.lerp(col_ridge, (t - 0.35) / 0.37)
-	else:
-		c = col_ridge.lerp(col_summit, (t - 0.72) / 0.28)
+	for iz in (nz + 1):
+		var tz: float = float(iz) / float(nz)
+		var wz: float = lerpf(z_min, z_max, tz)
+		for ix in (nx + 1):
+			var tx: float = float(ix) / float(nx)
+			var wx: float = lerpf(x_min, x_max, tx)
+			verts.append(Vector3(wx, water_y, wz))
+			normals.append(Vector3.UP)
+			uvs.append(Vector2(tx, tz))
 
-	# Steep slopes (>32 deg) expose darker weathered granite/earth (also hints unwalkable >40 deg slopes)
-	var rock_blend: float = clampf((slope_deg - 28.0) / 20.0, 0.0, 0.85)
-	c = c.lerp(col_rock, rock_blend)
+	var stride_x: int = nx + 1
+	for iz in nz:
+		for ix in nx:
+			var cx: float = lerpf(x_min, x_max, (float(ix) + 0.5) / float(nx))
+			var cz: float = lerpf(z_min, z_max, (float(iz) + 0.5) / float(nz))
+			var terr_h: float = get_elevation_at(cx, cz)
+			# Only place reservoir water where the DTM is at or right near the 182m water basin
+			if terr_h >= res_y - 1.5 and terr_h <= res_y + 2.5:
+				var i00: int = iz * stride_x + ix
+				var i10: int = i00 + 1
+				var i01: int = i00 + stride_x
+				var i11: int = i01 + 1
+				indices.append(i00)
+				indices.append(i10)
+				indices.append(i11)
+				indices.append(i00)
+				indices.append(i11)
+				indices.append(i01)
 
-	# Subtle 10m topographic contour line accent for RTT terrain readability
-	var rem: float = fposmod(pos.y, 10.0)
-	if rem < 0.22 or rem > 9.78:
-		c = c.darkened(0.14)
-	return c
+	if indices.is_empty():
+		_water_instance.visible = false
+		return
+
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+
+	var water_mesh := ArrayMesh.new()
+	water_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var wmat := ShaderMaterial.new()
+	wmat.shader = WATER_SHADER
+	_water_instance.mesh = water_mesh
+	_water_instance.material_override = wmat
+	_water_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_water_instance.visible = true
 
 
 func _build_collider() -> void:
@@ -262,8 +302,8 @@ func _build_collider() -> void:
 	var grid_n: int = (source_res - 1) / stride + 1
 	var step_m: float = map_size_m / float(grid_n - 1)
 
-	# Use uniform scale on CollisionShape3D (step_m) and divide map_data heights by step_m
-	# so Jolt Physics gets exact 1:1 world coordinates with zero non-uniform scale distortion.
+	# Uniform scale on CollisionShape3D (step_m) with heights divided by step_m
+	# gives Jolt exact 1:1 world coordinates with zero non-uniform scale distortion.
 	var data: PackedFloat32Array = PackedFloat32Array()
 	data.resize(grid_n * grid_n)
 	var inv_step: float = 1.0 / step_m

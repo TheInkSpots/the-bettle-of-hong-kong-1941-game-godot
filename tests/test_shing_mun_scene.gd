@@ -91,8 +91,9 @@ func _run_all() -> void:
 	assert_true(mission.toggle_tunnels() == true and mission.tunnel_overlay_root.visible, "toggle_tunnels restores overlay")
 	assert_true(mission.toggle_firing_arcs() == false, "toggle_firing_arcs off")
 	assert_true(mission.toggle_firing_arcs() == true, "toggle_firing_arcs on")
-	assert_true(mission.toggle_lighting() == false and not mission.night_mode, "toggle_lighting switches to daylight")
-	assert_true(mission.toggle_lighting() == true and mission.night_mode, "toggle_lighting switches back to night")
+	assert_true(mission.toggle_lighting() == false and not mission.night_mode, "toggle_lighting switches to golden hour")
+	assert_true(mission.toggle_lighting() == false and not mission.night_mode, "toggle_lighting switches to dawn mist")
+	assert_true(mission.toggle_lighting() == true and mission.night_mode, "toggle_lighting cycles back to night")
 
 	mission.queue_free()
 	await process_frame

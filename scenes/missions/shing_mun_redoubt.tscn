@@ -1,28 +1,56 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/missions/shing_mun_loader.gd" id="1_loader"]
 [ext_resource type="Script" path="res://scripts/terrain/heightmap_terrain.gd" id="2_terrain"]
 [ext_resource type="Script" path="res://scripts/camera/tactical_camera.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/ui/mission_hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/visuals/atmosphere_controller.gd" id="5_atmo"]
+[ext_resource type="Script" path="res://scripts/visuals/vegetation_scatterer.gd" id="6_veg"]
+[ext_resource type="Shader" path="res://assets/shaders/atmosphere_post.gdshader" id="7_post"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Night"]
-sky_top_color = Color(0.03, 0.05, 0.1, 1)
-sky_horizon_color = Color(0.09, 0.13, 0.2, 1)
-ground_bottom_color = Color(0.04, 0.05, 0.07, 1)
-ground_horizon_color = Color(0.08, 0.1, 0.14, 1)
+[sub_resource type="PhysicalSkyMaterial" id="SkyMat_Physical"]
+rayleigh_coefficient = 1.4
+rayleigh_color = Color(0.06, 0.11, 0.24, 1)
+mie_coefficient = 0.012
+mie_eccentricity = 0.72
+mie_color = Color(0.22, 0.3, 0.46, 1)
+turbidity = 4.5
+ground_color = Color(0.03, 0.04, 0.06, 1)
+energy_multiplier = 0.24
 
-[sub_resource type="Sky" id="Sky_Night"]
-sky_material = SubResource("SkyMat_Night")
+[sub_resource type="Sky" id="Sky_Physical"]
+sky_material = SubResource("SkyMat_Physical")
 
-[sub_resource type="Environment" id="Env_Night"]
+[sub_resource type="Environment" id="Env_Cinematic"]
 background_mode = 2
-sky = SubResource("Sky_Night")
+sky = SubResource("Sky_Physical")
 ambient_light_source = 2
-ambient_light_color = Color(0.18, 0.24, 0.34, 1)
-ambient_light_energy = 0.55
-tonemap_mode = 4
+ambient_light_color = Color(0.16, 0.23, 0.36, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.8
+ssao_intensity = 1.35
+ssil_enabled = true
+ssil_radius = 4.5
+ssil_intensity = 0.45
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.12
+glow_blend_mode = 1
+glow_hdr_threshold = 1.05
 fog_enabled = true
-fog_light_color = Color(0.08, 0.11, 0.17, 1)
-fog_density = 0.0016
+fog_light_color = Color(0.09, 0.14, 0.23, 1)
+fog_density = 0.0014
+fog_aerial_perspective = 0.45
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0036
+volumetric_fog_albedo = Color(0.18, 0.25, 0.38, 1)
+volumetric_fog_emission = Color(0.02, 0.04, 0.07, 1)
+volumetric_fog_length = 420.0
+volumetric_fog_anisotropy = 0.55
 
 [sub_resource type="NavigationMesh" id="NavMesh_ShingMun"]
 geometry_parsed_geometry_type = 1
@@ -34,17 +62,32 @@ agent_radius = 0.5
 agent_max_climb = 0.5
 agent_max_slope = 40.0
 
+[sub_resource type="ShaderMaterial" id="Mat_PostFX"]
+shader = ExtResource("7_post")
+shader_parameter/vignette_strength = 0.3
+shader_parameter/vignette_softness = 0.58
+shader_parameter/grain_strength = 0.018
+shader_parameter/chromatic_aberration = 0.0008
+shader_parameter/night_grade = 0.9
+
 [node name="ShingMunRedoubt" type="Node3D"]
 script = ExtResource("1_loader")
 
+[node name="AtmosphereController" type="Node" parent="."]
+script = ExtResource("5_atmo")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_Night")
+environment = SubResource("Env_Cinematic")
 
 [node name="MoonLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.819152, 0.383022, -0.426323, 0, 0.743145, 0.669131, 0.573576, -0.54812, 0.608761, 0, 420, 0)
-light_color = Color(0.68, 0.78, 0.98, 1)
-light_energy = 0.68
+transform = Transform3D(0.819152, 0.337063, -0.464096, 0, 0.809017, 0.587785, 0.573576, -0.481485, 0.662708, 0, 420, 0)
+light_color = Color(0.64, 0.78, 1, 1)
+light_energy = 0.92
 shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 1.8
+directional_shadow_mode = 2
 directional_shadow_max_distance = 750.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
@@ -53,11 +96,18 @@ navigation_mesh = SubResource("NavMesh_ShingMun")
 [node name="HeightmapTerrain" type="Node3D" parent="NavigationRegion3D"]
 script = ExtResource("2_terrain")
 
+[node name="VegetationScatterer" type="Node3D" parent="."]
+script = ExtResource("6_veg")
+
 [node name="Fortifications" type="Node3D" parent="."]
 
 [node name="VentShafts" type="Node3D" parent="."]
 
 [node name="TunnelOverlay" type="Node3D" parent="."]
+
+[node name="BarbedWire" type="Node3D" parent="."]
+
+[node name="Units" type="Node3D" parent="."]
 
 [node name="TacticalCamera" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 245, 70)
@@ -70,39 +120,322 @@ fov = 52.0
 near = 0.5
 far = 2000.0
 
+[node name="PostProcess" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="ScreenFX" type="ColorRect" parent="PostProcess"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("Mat_PostFX")
+
 [node name="HUD" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("4_hud")
 
-[node name="TopLeft" type="PanelContainer" parent="HUD"]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 560.0
-offset_bottom = 112.0
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="VBox" type="VBoxContainer" parent="HUD/TopLeft"]
+[node name="TopLeft" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 330.0
+offset_bottom = 148.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="HUD/Root/TopLeft/VBox"]
+layout_mode = 2
+modulate = Color(0.96, 0.76, 0.34, 1)
+text = "FIRE COMMAND - TELEPHONE"
+
+[node name="PhoneBadge" type="Label" parent="HUD/Root/TopLeft/VBox"]
+layout_mode = 2
+text = "[OK] LINE CONNECTED"
+
+[node name="BarrageInfo" type="Label" parent="HUD/Root/TopLeft/VBox"]
+layout_mode = 2
+text = "Barrages: 0/3 | Battery: READY"
+
+[node name="BarrageBar" type="ProgressBar" parent="HUD/Root/TopLeft/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="FireRow" type="HBoxContainer" parent="HUD/Root/TopLeft/VBox"]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="HUD/TopLeft/VBox"]
+[node name="BtnBarrage" type="Button" parent="HUD/Root/TopLeft/VBox/FireRow"]
 layout_mode = 2
-text = "Mission 2: Breach in the Dark - Shing Mun Redoubt (9 Dec 1941)"
+size_flags_horizontal = 3
+text = "[B] BARRAGE"
 
-[node name="ControlsLabel" type="Label" parent="HUD/TopLeft/VBox"]
+[node name="BtnRepair" type="Button" parent="HUD/Root/TopLeft/VBox/FireRow"]
 layout_mode = 2
-text = "WASD/Arrows: Pan  |  Q/E or RMB: Rotate  |  Scroll: Zoom"
+size_flags_horizontal = 3
+text = "[R] REPAIR"
 
-[node name="StatusLabel" type="Label" parent="HUD/TopLeft/VBox"]
+[node name="OverlayRow" type="HBoxContainer" parent="HUD/Root/TopLeft/VBox"]
 layout_mode = 2
-text = "Tunnels [T/Tab]: ON  |  Firing Arcs [F]: ON  |  Lighting [L]: NIGHT (9 Dec 1941)"
 
-[node name="BottomLeft" type="PanelContainer" parent="HUD"]
+[node name="BtnTunnels" type="Button" parent="HUD/Root/TopLeft/VBox/OverlayRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[T] Tunnels:ON"
+
+[node name="BtnArcs" type="Button" parent="HUD/Root/TopLeft/VBox/OverlayRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[F] Arcs:ON"
+
+[node name="BtnLight" type="Button" parent="HUD/Root/TopLeft/VBox/OverlayRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "[L] NIGHT"
+
+[node name="TopCenter" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -215.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 104.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/TopCenter"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MissionTitle" type="Label" parent="HUD/Root/TopCenter/VBox"]
+layout_mode = 2
+modulate = Color(0.96, 0.76, 0.34, 1)
+horizontal_alignment = 1
+text = "SHING MUN REDOUBT  |  09-10 DEC 1941"
+
+[node name="ClockRow" type="HBoxContainer" parent="HUD/Root/TopCenter/VBox"]
+layout_mode = 2
+
+[node name="ClockLabel" type="Label" parent="HUD/Root/TopCenter/VBox/ClockRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "21:00 / 04:00 [1x]"
+
+[node name="ObjLabel" type="Label" parent="HUD/Root/TopCenter/VBox/ClockRow"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "OP-01: HELD | PBs: 5/5 | Evac: 0/15"
+
+[node name="TimeBar" type="ProgressBar" parent="HUD/Root/TopCenter/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="SpeedRow" type="HBoxContainer" parent="HUD/Root/TopCenter/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnPause" type="Button" parent="HUD/Root/TopCenter/VBox/SpeedRow"]
+layout_mode = 2
+text = "[Space] PAUSE"
+
+[node name="BtnSlow" type="Button" parent="HUD/Root/TopCenter/VBox/SpeedRow"]
+layout_mode = 2
+text = "[Z] 25% SLOW"
+
+[node name="BtnNormal" type="Button" parent="HUD/Root/TopCenter/VBox/SpeedRow"]
+layout_mode = 2
+text = "1x LIVE"
+
+[node name="TopRight" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 148.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/TopRight"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="LogHeader" type="Label" parent="HUD/Root/TopRight/VBox"]
+layout_mode = 2
+modulate = Color(0.96, 0.76, 0.34, 1)
+text = "SIGNALS DISPATCH LOG"
+
+[node name="EventLog" type="Label" parent="HUD/Root/TopRight/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "[21:00] Standing by on Smuggler's Ridge..."
+
+[node name="BottomCenter" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -164.0
+offset_right = 460.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/BottomCenter"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InspectorRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SquadInfo" type="VBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="SquadName" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/SquadInfo"]
+layout_mode = 2
+modulate = Color(0.96, 0.76, 0.34, 1)
+text = "A-1 Royal Scots [IN OP-01]"
+
+[node name="SquadPips" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/SquadInfo"]
+layout_mode = 2
+text = "Men: [########] 8/8"
+
+[node name="Hint" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/SquadInfo"]
+layout_mode = 2
+modulate = Color(0.68, 0.7, 0.66, 1)
+text = "RMB: Move / Garrison / Tunnel"
+
+[node name="Meters" type="VBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="HpRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/HpRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "HP"
+
+[node name="HpBar" type="ProgressBar" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/HpRow"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="SupRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/SupRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "SUPP"
+
+[node name="SupBar" type="ProgressBar" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/SupRow"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+show_percentage = false
+
+[node name="StamRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/StamRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "STAM"
+
+[node name="StamBar" type="ProgressBar" parent="HUD/Root/BottomCenter/VBox/InspectorRow/Meters/StamRow"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="ActionsBox" type="VBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ActionRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow/ActionsBox"]
+layout_mode = 2
+
+[node name="TunnelRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox/InspectorRow/ActionsBox"]
+layout_mode = 2
+
+[node name="Sep" type="HSeparator" parent="HUD/Root/BottomCenter/VBox"]
+layout_mode = 2
+
+[node name="RosterRow" type="HBoxContainer" parent="HUD/Root/BottomCenter/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BottomLeft" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -48.0
-offset_right = 620.0
-offset_bottom = -16.0
+offset_left = 12.0
+offset_top = -32.0
+offset_right = 450.0
+offset_bottom = -6.0
 grow_vertical = 0
 
-[node name="CursorLabel" type="Label" parent="HUD/BottomLeft"]
+[node name="CursorLabel" type="Label" parent="HUD/Root/BottomLeft"]
 layout_mode = 2
-text = "Move cursor over terrain for HK1980 Grid (EPSG:2326) & HKPD elevation"
+text = "EPSG:2326 HK80 | Move cursor over terrain for coordinates"
+
+[node name="OutcomePanel" type="PanelContainer" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/OutcomePanel"]
+layout_mode = 2
+
+[node name="OutcomeLabel" type="Label" parent="HUD/Root/OutcomePanel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "MISSION COMPLETE"
