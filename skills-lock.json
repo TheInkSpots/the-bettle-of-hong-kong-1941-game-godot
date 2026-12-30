@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "skills": {
+    "ai-behavior-trees-utility-ai": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md",
+      "computedHash": "92a273b58bfd45fa8af61d58ccfff35f9dc60ad11ab4436d791a57459ae667f4"
+    },
+    "audio-design": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/audio-design/SKILL.md",
+      "computedHash": "8609bd55d8b2e8f14970d16551312136fbfea6964a2e0620920ec6cdbb2cc29e"
+    },
+    "bevy-ecs": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/bevy-ecs/SKILL.md",
+      "computedHash": "bf10540641b5f881457d8f4978af104c9bf31e701ade491e65b2ffddcd39e518"
+    },
+    "camera-systems": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/camera-systems/SKILL.md",
+      "computedHash": "bad67f0234a0abb57a0066a7133574307c009f609477794d2a5be73934a968ec"
+    },
+    "card-game": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/card-game/SKILL.md",
+      "computedHash": "0b362b688b6715981708b083e5221c1ad9d9deaa6a8cef783bf7ca660adac5dc"
+    },
+    "create-game-assets": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/create-game-assets/SKILL.md",
+      "computedHash": "6a79ab6844c841d5aeb3ae1197c7f97b36d812426ebcc316d6844effc1841245"
+    },
+    "defold-core": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/defold-core/SKILL.md",
+      "computedHash": "541995fd379ea279a63489ffd4f255a69525965a57d6c7f160f5e26a635adad4"
+    },
+    "dialogue-systems": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/dialogue-systems/SKILL.md",
+      "computedHash": "59d74a6480ee9c62cf850820a4004b518aa3bf21decfab3c4d5739ae8025102c"
+    },
+    "ebitengine-game": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ebitengine/ebitengine-game/SKILL.md",
+      "computedHash": "0ca9c9a50d28346b123bd7b48507024f03b5ae594da36fe00866d91bfbc4ac40"
+    },
+    "fps-shooter": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/fps-shooter/SKILL.md",
+      "computedHash": "e7ef191a3fc30b57e68cc1b1651b515ed0cddd16205bd35be4e1464a54eccad3"
+    },
+    "game-ai": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/game-ai/SKILL.md",
+      "computedHash": "1ad883ab688fc56b315cf638dee212c480c6705e260a0e87656644e5a2425343"
+    },
+    "game-docs": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/game-docs/SKILL.md",
+      "computedHash": "1d9691526a150c7ed99b2d132fde96d70ad2bd2a48f5f7ebd820be869f32228f"
+    },
+    "game-feel": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/game-feel/SKILL.md",
+      "computedHash": "b155d48312ecb71dd3624815d938cc5659ed930812e9270158b95296aced60bf"
+    },
+    "game-jam": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/game-jam/SKILL.md",
+      "computedHash": "761fa1055d0af2f6777c63ca5c609b250dca570ad48d2be233f94592775f0268"
+    },
+    "game-loop": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/game-loop/SKILL.md",
+      "computedHash": "c7672fee7d89fd14101da7db8397ddcb4a7fb5a984d83800fa793c7d250efc37"
+    },
+    "game-ui-ux": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/game-ui-ux/SKILL.md",
+      "computedHash": "c486f89df3032c1798ba12910a1a43d00d1af54cfb9fd9cd2872c11613688e64"
+    },
+    "game-visuals": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/game-visuals/SKILL.md",
+      "computedHash": "7ce4a9d68ba805f4f13eadad91961211c6b70d81472ab79fa0827a832f1199a2"
+    },
+    "godot-2d-movement": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-2d-movement/SKILL.md",
+      "computedHash": "1228d2a54b4ee86ec28883ec8077b3be1838e66aebc386ee85f21f5f5167548a"
+    },
+    "godot-3d-essentials": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-3d-essentials/SKILL.md",
+      "computedHash": "ee2e6d8cc86ba508966f13be844713c39660995a0efb3da086aecf86c41b1d84"
+    },
+    "godot-animation": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-animation/SKILL.md",
+      "computedHash": "f474fd07bd4565ac79ae8198b2aa937206fd7a15020b4f5dc46cb523f9c2d26b"
+    },
+    "godot-audio": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-audio/SKILL.md",
+      "computedHash": "4ac0c269b4f869ca73b9e487a6946f340d7c0a67384708653ece9c8359643c5f"
+    },
+    "godot-csharp": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-csharp/SKILL.md",
+      "computedHash": "a39a46426b23b72c5ee6898b876b7a0edd9188511db5c5b837f9b02ac26b0fca"
+    },
+    "godot-export": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-export/SKILL.md",
+      "computedHash": "e0253e756012e7f7fabd38adca82d7191e84dbb3524186631cb96ea58d76da78"
+    },
+    "godot-gdscript": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-gdscript/SKILL.md",
+      "computedHash": "8dda09011a815795d3a103836c9b9c12988ac1a50be5308b2dbfa2a921853b91"
+    },
+    "godot-gdscript-headless-testing": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-gdscript-headless-testing/SKILL.md",
+      "computedHash": "2b21d41c113406462f0cae16b3fcfcce98bc56820c9b56e041dfde17d95defc7"
+    },
+    "godot-multiplayer": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-multiplayer/SKILL.md",
+      "computedHash": "0cdcb74652d71efbe9196c260a289b1ab24477d44975720d213f10de840bac51"
+    },
+    "godot-nodes-scenes": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-nodes-scenes/SKILL.md",
+      "computedHash": "e26feac37d8abbbfb8dafebc3bc3d418490d43f9e409375cf3508a923c3b6596"
+    },
+    "godot-physics": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-physics/SKILL.md",
+      "computedHash": "29297ef784069ba537480af6a32f63515b435b3f0dfea017ecf9613acb40e708"
+    },
+    "godot-resources": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-resources/SKILL.md",
+      "computedHash": "24f01a1cedd799eb2a22979ac1437ccf219836f8fc2e05b8d0e0bd6470d395e8"
+    },
+    "godot-shaders": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-shaders/SKILL.md",
+      "computedHash": "2d769c00e239006448acc9546873f99b17f2c209b4fb6a1eec5997936f526281"
+    },
+    "godot-signals-groups": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-signals-groups/SKILL.md",
+      "computedHash": "cb4ed9638e06b25c8cb331ada3259b228987bc5dd0a5974cfbd0d52cf5548e89"
+    },
+    "godot-tilemap": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-tilemap/SKILL.md",
+      "computedHash": "25e328c712d3505811c516fbfe4bfa3bf94f51adc41aed4fea8100e0c1097f3c"
+    },
+    "godot-ui-control": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/godot/godot-ui-control/SKILL.md",
+      "computedHash": "0d586ba000293c3371934f9a43b459c070d6702292d5cc414c85846821bf3a3a"
+    },
+    "input-systems": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/input-systems/SKILL.md",
+      "computedHash": "00719bb81076bc0c499a1a217d9565989a4dd309da3d1e02423245445beaa008"
+    },
+    "itch-publish": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/itch-publish/SKILL.md",
+      "computedHash": "e82d21bc4f6a247cdafafa24ced964394d8832ddf4d3786e290008f3bc6cedc4"
+    },
+    "level-design": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/level-design/SKILL.md",
+      "computedHash": "3cf7acc02fada270e00275eb29b8a987f8a225e846feaebd1734a4f85296dc97"
+    },
+    "love2d-core": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/love2d-core/SKILL.md",
+      "computedHash": "95b05c5a7defe7476216acfd18d93bf44fceea95edfefdd01a9370ff842c769f"
+    },
+    "performance-optimization": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/performance-optimization/SKILL.md",
+      "computedHash": "29b365a6dcb8ffdb77cbc22b3eafbff311c59ed30d2bcef5dcdb9646630c2c71"
+    },
+    "phaser-arcade-physics": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/phaser-arcade-physics/SKILL.md",
+      "computedHash": "a81eda04b444cbc106bbd5437592e8ab0a00b4a1ca95cf03a91ba701f1fe54ad"
+    },
+    "phaser-core": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/phaser-core/SKILL.md",
+      "computedHash": "eea5c9c3d39ec652ae8025c564220111284ca175c56fbc6c07c3ed944220af58"
+    },
+    "physics-tuning": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/physics-tuning/SKILL.md",
+      "computedHash": "933a88c6fdf8408a90a2b8b1173e32bd75e947d54a97e27065a6b6680198c9e0"
+    },
+    "pixijs-rendering": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/pixijs-rendering/SKILL.md",
+      "computedHash": "1d638e0c434888c05301d1f9ac96631902cbc4597eff849676e5e601b488bcf5"
+    },
+    "platformer": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/platformer/SKILL.md",
+      "computedHash": "9d5240df316ffcdaea33a1c5bbd8982595539bde0dc0b724c6c7b571e0827ba1"
+    },
+    "procedural-gen": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/procedural-gen/SKILL.md",
+      "computedHash": "e8392c691917f24436ba95659d8fc436c98a6abddb3a2946d088bc1799ea045b"
+    },
+    "prototype-fast": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/prototype-fast/SKILL.md",
+      "computedHash": "5f809c8d2872e19a12ea1930c1a3b7bfbbed8cba9da18a0d4df927d2d7e479cd"
+    },
+    "puzzle": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/puzzle/SKILL.md",
+      "computedHash": "1939be49cedc27618d7c80e1123678cafc7b82cfa6edfbbe40670e1e27144895"
+    },
+    "pygame-core": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/pygame-core/SKILL.md",
+      "computedHash": "cb58bd5230bf8903fe0aefceec4a8bf531f16b4bf03e6c1db9db1c41fb474c55"
+    },
+    "roblox-characters": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-characters/SKILL.md",
+      "computedHash": "dd6275aeedfac1c3915f35489cd68d3f2572c6b6aef70b1e43b41265ff42e802"
+    },
+    "roblox-datastores": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-datastores/SKILL.md",
+      "computedHash": "f516e13dfec4124a78119c5f1806471b128403c4c99d6386842c470bd067eb9d"
+    },
+    "roblox-luau": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-luau/SKILL.md",
+      "computedHash": "1a44c171b388160788916c1cef79dea383ab1aacf28bcab4d67d981b0deeb8b9"
+    },
+    "roblox-networking": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-networking/SKILL.md",
+      "computedHash": "9560297f681a9f79a93b09925a454d192de96795afd9c3fa7a3d774eb4356ef7"
+    },
+    "roblox-physics": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-physics/SKILL.md",
+      "computedHash": "0e21b43cfd2783327a80f74eff935b60ca0f9df10dab6beb12a060989de99ff6"
+    },
+    "roblox-simulator-economy": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-simulator-economy/SKILL.md",
+      "computedHash": "5f0a1732b301c78648dc73e4a85ef8bf28bce985bc9136ee0569edd7597cd258"
+    },
+    "roblox-studio-workflow": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-studio-workflow/SKILL.md",
+      "computedHash": "a893b69b654451080b2e1cfb35109ab1e46f339ee213117b572ae8d783927d52"
+    },
+    "roblox-ui": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-ui/SKILL.md",
+      "computedHash": "3c2b1d18e6cd7d83f3bf6547d9d4cf4bc50ec4b296cf3d9eb7440bd972fb8187"
+    },
+    "roguelike": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/roguelike/SKILL.md",
+      "computedHash": "56bcd5637db0632177635278a23bd2e22de33d79c71cf308aba6ea4960ef72c2"
+    },
+    "router": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "router/SKILL.md",
+      "computedHash": "2f41ead6be5810ba4838425039ddadcce917dc57c0d083bd6acac50d2a843eaa"
+    },
+    "rpg": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/rpg/SKILL.md",
+      "computedHash": "56f545d195520596ba94c09860d0d5dd821183525f77968e01954c22326032c2"
+    },
+    "save-systems": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/save-systems/SKILL.md",
+      "computedHash": "ce8e57cdee8959688517e05cbf49a1e2caf5ef50bb4d90165a2ac18a45c6d246"
+    },
+    "shader-programming": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/shader-programming/SKILL.md",
+      "computedHash": "c9a52f42f9d1d9fb163d26373470e88e44880d436067a85895d0ad0e54b998a0"
+    },
+    "steam-publish": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflows/steam-publish/SKILL.md",
+      "computedHash": "7f9f29cc20c31d4ff41a7928fda33d467cc5d41b01ec591273e412c4ae9fb94d"
+    },
+    "survival-crafting": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/survival-crafting/SKILL.md",
+      "computedHash": "fdb890542e589383a9f2b7f1943b20a04c34daf86d4e09df72c7bd7038013cc7"
+    },
+    "threejs-gltf-loading": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "computedHash": "c6a5c6b878576c156e22df04d50ca1e7c5c89494ff5fb369521a3ecb43c6341a"
+    },
+    "threejs-materials-lighting": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "computedHash": "1e00de1fc49c630d119e535c520c3e6c63ea6f9f9c636c715e86139bce5935c3"
+    },
+    "threejs-scene-setup": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/threejs-scene-setup/SKILL.md",
+      "computedHash": "b75335bf59c5e720b218cff4fb1c68fa073ebdd27bb030b16109a142b2a39282"
+    },
+    "tower-defense": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/tower-defense/SKILL.md",
+      "computedHash": "f4f3522806a22df7ea9351d91bd113bf384bf0b02fa7a09f176b26bfbd309758"
+    },
+    "unity-animation": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-animation/SKILL.md",
+      "computedHash": "66b2d42c9fc561f77512f43b1906f3e4c84b22e3cfdd24e1f63a8e4ab50caa4b"
+    },
+    "unity-build-pipeline": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-build-pipeline/SKILL.md",
+      "computedHash": "1dbe31a0d537b562d64a6c45900d875b7bd08d7ce25ca778d1052616a9991164"
+    },
+    "unity-build-size": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-build-size/SKILL.md",
+      "computedHash": "7369b139f97c17062969e9a2fd77cfe706d9018bf573d6f2ccb28804c7e21ec6"
+    },
+    "unity-csharp-scripting": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-csharp-scripting/SKILL.md",
+      "computedHash": "3b3f477e42b72a40d64a9b32d240d8a03ded3061010a1965907085b40d8a9634"
+    },
+    "unity-input-system": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-input-system/SKILL.md",
+      "computedHash": "19b006945bab8260e7233719f4374b6187891e3f04a2fb0bec913639595173d5"
+    },
+    "unity-navmesh": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-navmesh/SKILL.md",
+      "computedHash": "d40f7c04d63bf23b8fb9bec8f55061703570fa59f47ca8937d586fb931026f17"
+    },
+    "unity-physics": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-physics/SKILL.md",
+      "computedHash": "58710cc628871db8c32439aff4e9e3a281a2768623e59b57e925818d11258d09"
+    },
+    "unity-scriptableobjects": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-scriptableobjects/SKILL.md",
+      "computedHash": "0af005dc16093ed39cff9ad2a4c0c4a957293448678e6d1338ce9c63fc29887d"
+    },
+    "unity-tilemap-2d": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-tilemap-2d/SKILL.md",
+      "computedHash": "f3b8f68afe3afbe5744d159e656a55fab35c0015e9baf92fafc085ebf711153b"
+    },
+    "unreal-behavior-trees": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-behavior-trees/SKILL.md",
+      "computedHash": "0318d7db007416acbbb36fee607a94f5e7cc77317f9f5825215caba4d0469a6c"
+    },
+    "unreal-blueprints": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-blueprints/SKILL.md",
+      "computedHash": "2df4e9756243ab969ec5718b042136f22c0765bb7aaf4238a6222132ddf871af"
+    },
+    "unreal-cpp-gameplay": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-cpp-gameplay/SKILL.md",
+      "computedHash": "4ea12186f97dabbcb0d3f507eacb142022f9cc30f4ca4c9336533c72a4935a6c"
+    },
+    "unreal-enhanced-input": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-enhanced-input/SKILL.md",
+      "computedHash": "a463b3dc4f6c4cad80d5a1cdffcf476e10bc1c6ac8d64573e4e898ddd199ec33"
+    },
+    "unreal-niagara": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-niagara/SKILL.md",
+      "computedHash": "881b80250fa3ec27705be0cacf926054db865669df1fc776c7478486acfe1e26"
+    },
+    "unreal-packaging": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unreal/unreal-packaging/SKILL.md",
+      "computedHash": "89ffbec339da2669bc2ef6809ad8c106ce90aca16267c795be84ee44425bb844"
+    },
+    "visual-novel": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/genres/visual-novel/SKILL.md",
+      "computedHash": "201b22232e984469b03d4b90e8cf497bb8c9cbe12b9bdef6faac3ba057cefcb2"
+    },
+    "web-game-playtest": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-engines/web-game-playtest/SKILL.md",
+      "computedHash": "2d2ea7082ff714559dbfd1f2d16ddbe5350117039ad48d6d1463ec63a7e70ba2"
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "mission_02_shing_mun_redoubt",
+  "crs": "EPSG:2326",
+  "origin_hk80": {
+    "easting": 833080.0,
+    "northing": 826400.0
+  },
+  "elevation_datum": "Hong Kong Principal Datum (HKPD)",
+  "coordinate_notes": "Godot +X = East, -Z = North. world_pos.y is absolute HKPD elevation (m); world_pos.local_y is height above terrain min_elevation_m.",
+  "sources": [
+    "Hong Kong Lands Department 5m Digital Terrain Model (Whole_HK_DTM_5m.zip)",
+    "Hong Kong Institute of Surveyors (HKIS) Gin Drinker's Line / Shing Mun Redoubt pillbox survey"
+  ],
+  "fortifications": [
+    {
+      "id": "OP-01",
+      "name": {
+        "en": "Artillery Observation Post & Command HQ",
+        "zh-HK": "砲兵觀測所及指揮部"
+      },
+      "type": "observation_post",
+      "geo_coords": {
+        "lat": 22.374928,
+        "lon": 114.145622
+      },
+      "hk80_coords": {
+        "easting": 833049.39,
+        "northing": 826193.2
+      },
+      "world_pos": {
+        "x": -30.61,
+        "y": 277.55,
+        "z": 206.8,
+        "local_y": 130.55
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 277.55,
+        "slope_deg": 23.7,
+        "downhill_aspect_deg": 322.4
+      },
+      "facing_azimuth_deg": 0.0,
+      "firing_arc_deg": 180.0,
+      "dead_ground_radius_m": 15.0,
+      "armor_tier": "reinforced_hq_bunker",
+      "connected_tunnels": [
+        "tunnel_oxford_street",
+        "tunnel_shaftesbury_avenue",
+        "tunnel_haymarket"
+      ],
+      "nearby_vent_shafts": [
+        "vent_01",
+        "vent_02"
+      ],
+      "notes": "Highest summit of the redoubt complex ('Strand Palace Hotel'); houses Fire Command Telephone."
+    },
+    {
+      "id": "PB-400",
+      "name": {
+        "en": "Pillbox 400 (East-Northeast Spur)",
+        "zh-HK": "400號機槍堡"
+      },
+      "type": "pillbox",
+      "geo_coords": {
+        "lat": 22.375692,
+        "lon": 114.146814
+      },
+      "hk80_coords": {
+        "easting": 833172.13,
+        "northing": 826277.76
+      },
+      "world_pos": {
+        "x": 92.13,
+        "y": 248.02,
+        "z": 122.24,
+        "local_y": 101.02
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 248.02,
+        "slope_deg": 19.9,
+        "downhill_aspect_deg": 45.2
+      },
+      "facing_azimuth_deg": 45.0,
+      "firing_arc_deg": 100.0,
+      "dead_ground_radius_m": 18.0,
+      "armor_tier": "heavy_concrete",
+      "connected_tunnels": [
+        "tunnel_oxford_street",
+        "tunnel_charing_cross"
+      ],
+      "nearby_vent_shafts": [
+        "vent_03",
+        "vent_04"
+      ],
+      "notes": "Spur northeast of OP-01 covering eastern valley and Tai Po Road vector."
+    },
+    {
+      "id": "PB-401a",
+      "name": {
+        "en": "Pillbox 401a (North Twin — East)",
+        "zh-HK": "401a號機槍堡"
+      },
+      "type": "pillbox",
+      "geo_coords": {
+        "lat": 22.377436,
+        "lon": 114.147181
+      },
+      "hk80_coords": {
+        "easting": 833209.93,
+        "northing": 826470.93
+      },
+      "world_pos": {
+        "x": 129.93,
+        "y": 243.55,
+        "z": -70.93,
+        "local_y": 96.55
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 243.55,
+        "slope_deg": 29.3,
+        "downhill_aspect_deg": 181.9
+      },
+      "facing_azimuth_deg": 20.0,
+      "firing_arc_deg": 100.0,
+      "dead_ground_radius_m": 18.0,
+      "armor_tier": "heavy_concrete",
+      "connected_tunnels": [
+        "tunnel_charing_cross",
+        "tunnel_piccadilly"
+      ],
+      "nearby_vent_shafts": [
+        "vent_05",
+        "vent_06"
+      ],
+      "notes": "Northernmost twin pillbox above southern end of Shing Mun Reservoir main dam."
+    },
+    {
+      "id": "PB-401b",
+      "name": {
+        "en": "Pillbox 401b (North Twin — West)",
+        "zh-HK": "401b號機槍堡"
+      },
+      "type": "pillbox",
+      "geo_coords": {
+        "lat": 22.37755,
+        "lon": 114.147092
+      },
+      "hk80_coords": {
+        "easting": 833200.78,
+        "northing": 826483.54
+      },
+      "world_pos": {
+        "x": 120.78,
+        "y": 243.76,
+        "z": -83.54,
+        "local_y": 96.76
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 243.76,
+        "slope_deg": 25.4,
+        "downhill_aspect_deg": 300.9
+      },
+      "facing_azimuth_deg": 345.0,
+      "firing_arc_deg": 100.0,
+      "dead_ground_radius_m": 18.0,
+      "armor_tier": "heavy_concrete",
+      "connected_tunnels": [
+        "tunnel_piccadilly"
+      ],
+      "nearby_vent_shafts": [
+        "vent_06",
+        "vent_07"
+      ],
+      "notes": "Twin emplacement paired with PB-401a overlooking northern reservoir slope."
+    },
+    {
+      "id": "PB-402",
+      "name": {
+        "en": "Pillbox 402 (North-West Knoll)",
+        "zh-HK": "402號機槍堡"
+      },
+      "type": "pillbox",
+      "geo_coords": {
+        "lat": 22.377103,
+        "lon": 114.145314
+      },
+      "hk80_coords": {
+        "easting": 833017.68,
+        "northing": 826434.05
+      },
+      "world_pos": {
+        "x": -62.32,
+        "y": 250.45,
+        "z": -34.05,
+        "local_y": 103.45
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 250.45,
+        "slope_deg": 20.7,
+        "downhill_aspect_deg": 313.9
+      },
+      "facing_azimuth_deg": 330.0,
+      "firing_arc_deg": 100.0,
+      "dead_ground_radius_m": 18.0,
+      "armor_tier": "heavy_concrete",
+      "connected_tunnels": [
+        "tunnel_piccadilly",
+        "tunnel_shaftesbury_avenue",
+        "tunnel_regent_street"
+      ],
+      "nearby_vent_shafts": [
+        "vent_08",
+        "vent_09"
+      ],
+      "notes": "Knoll southwest of PB-401a/b covering northern/western dam road approaches."
+    },
+    {
+      "id": "PB-403",
+      "name": {
+        "en": "Pillbox 403 (West Flank)",
+        "zh-HK": "403號機槍堡"
+      },
+      "type": "pillbox",
+      "geo_coords": {
+        "lat": 22.375678,
+        "lon": 114.144683
+      },
+      "hk80_coords": {
+        "easting": 832952.71,
+        "northing": 826276.27
+      },
+      "world_pos": {
+        "x": -127.29,
+        "y": 227.08,
+        "z": 123.73,
+        "local_y": 80.08
+      },
+      "terrain_sample": {
+        "elevation_hkpd_m": 227.08,
+        "slope_deg": 21.8,
+        "downhill_aspect_deg": 273.6
+      },
+      "facing_azimuth_deg": 285.0,
+      "firing_arc_deg": 100.0,
+      "dead_ground_radius_m": 18.0,
+      "armor_tier": "heavy_concrete",
+      "connected_tunnels": [
+        "tunnel_haymarket",
+        "tunnel_regent_street"
+      ],
+      "nearby_vent_shafts": [
+        "vent_10",
+        "vent_11",
+        "vent_12"
+      ],
+      "notes": "Western spur below kitchen area connected via Haymarket tunnel; overlooks Tsuen Wan flank."
+    }
+  ],
+  "tunnels": [
+    {
+      "id": "tunnel_oxford_street",
+      "name": {
+        "en": "Oxford Street",
+        "zh-HK": "牛津街地道"
+      },
+      "from": "OP-01",
+      "to": "PB-400",
+      "transit_time_sec": 9.0,
+      "vent_shafts": [
+        "vent_01",
+        "vent_03"
+      ],
+      "length_m": 149.0
+    },
+    {
+      "id": "tunnel_charing_cross",
+      "name": {
+        "en": "Charing Cross",
+        "zh-HK": "查令十字地道"
+      },
+      "from": "PB-400",
+      "to": "PB-401a",
+      "transit_time_sec": 11.0,
+      "vent_shafts": [
+        "vent_04",
+        "vent_05"
+      ],
+      "length_m": 196.8
+    },
+    {
+      "id": "tunnel_piccadilly",
+      "name": {
+        "en": "Piccadilly",
+        "zh-HK": "皮卡迪利地道"
+      },
+      "from": "PB-401b",
+      "to": "PB-402",
+      "transit_time_sec": 11.0,
+      "vent_shafts": [
+        "vent_06",
+        "vent_07",
+        "vent_08"
+      ],
+      "length_m": 189.7
+    },
+    {
+      "id": "tunnel_shaftesbury_avenue",
+      "name": {
+        "en": "Shaftesbury Avenue",
+        "zh-HK": "沙夫茨伯里大道"
+      },
+      "from": "OP-01",
+      "to": "PB-402",
+      "transit_time_sec": 12.0,
+      "vent_shafts": [
+        "vent_02",
+        "vent_09"
+      ],
+      "length_m": 242.9
+    },
+    {
+      "id": "tunnel_regent_street",
+      "name": {
+        "en": "Regent Street",
+        "zh-HK": "攝政街地道"
+      },
+      "from": "PB-402",
+      "to": "PB-403",
+      "transit_time_sec": 10.0,
+      "vent_shafts": [
+        "vent_10"
+      ],
+      "length_m": 170.6
+    },
+    {
+      "id": "tunnel_haymarket",
+      "name": {
+        "en": "Haymarket",
+        "zh-HK": "乾草市場地道"
+      },
+      "from": "OP-01",
+      "to": "PB-403",
+      "transit_time_sec": 10.0,
+      "vent_shafts": [
+        "vent_11",
+        "vent_12"
+      ],
+      "length_m": 127.5
+    }
+  ],
+  "vent_shafts": [
+    {
+      "id": "vent_01",
+      "tunnel_id": "tunnel_oxford_street",
+      "hk80_coords": {
+        "easting": 833089.89,
+        "northing": 826221.1
+      },
+      "world_pos": {
+        "x": 9.89,
+        "y": 251.25,
+        "z": 178.9,
+        "local_y": 104.25
+      }
+    },
+    {
+      "id": "vent_02",
+      "tunnel_id": "tunnel_shaftesbury_avenue",
+      "hk80_coords": {
+        "easting": 833038.29,
+        "northing": 826277.5
+      },
+      "world_pos": {
+        "x": -41.71,
+        "y": 244.97,
+        "z": 122.5,
+        "local_y": 97.97
+      }
+    },
+    {
+      "id": "vent_03",
+      "tunnel_id": "tunnel_oxford_street",
+      "hk80_coords": {
+        "easting": 833137.76,
+        "northing": 826254.08
+      },
+      "world_pos": {
+        "x": 57.76,
+        "y": 248.08,
+        "z": 145.92,
+        "local_y": 101.08
+      }
+    },
+    {
+      "id": "vent_04",
+      "tunnel_id": "tunnel_charing_cross",
+      "hk80_coords": {
+        "easting": 833184.6,
+        "northing": 826341.51
+      },
+      "world_pos": {
+        "x": 104.6,
+        "y": 217.54,
+        "z": 58.49,
+        "local_y": 70.54
+      }
+    },
+    {
+      "id": "vent_05",
+      "tunnel_id": "tunnel_charing_cross",
+      "hk80_coords": {
+        "easting": 833198.59,
+        "northing": 826412.98
+      },
+      "world_pos": {
+        "x": 118.59,
+        "y": 225.88,
+        "z": -12.98,
+        "local_y": 78.88
+      }
+    },
+    {
+      "id": "vent_06",
+      "tunnel_id": "tunnel_piccadilly",
+      "hk80_coords": {
+        "easting": 833173.32,
+        "northing": 826476.12
+      },
+      "world_pos": {
+        "x": 93.32,
+        "y": 236.77,
+        "z": -76.12,
+        "local_y": 89.77
+      }
+    },
+    {
+      "id": "vent_07",
+      "tunnel_id": "tunnel_piccadilly",
+      "hk80_coords": {
+        "easting": 833112.89,
+        "northing": 826459.78
+      },
+      "world_pos": {
+        "x": 32.89,
+        "y": 220.06,
+        "z": -59.78,
+        "local_y": 73.06
+      }
+    },
+    {
+      "id": "vent_08",
+      "tunnel_id": "tunnel_piccadilly",
+      "hk80_coords": {
+        "easting": 833054.3,
+        "northing": 826443.95
+      },
+      "world_pos": {
+        "x": -25.7,
+        "y": 233.09,
+        "z": -43.95,
+        "local_y": 86.09
+      }
+    },
+    {
+      "id": "vent_09",
+      "tunnel_id": "tunnel_shaftesbury_avenue",
+      "hk80_coords": {
+        "easting": 833027.19,
+        "northing": 826361.8
+      },
+      "world_pos": {
+        "x": -52.81,
+        "y": 246.28,
+        "z": 38.2,
+        "local_y": 99.28
+      }
+    },
+    {
+      "id": "vent_10",
+      "tunnel_id": "tunnel_regent_street",
+      "hk80_coords": {
+        "easting": 832985.2,
+        "northing": 826355.16
+      },
+      "world_pos": {
+        "x": -94.8,
+        "y": 230.21,
+        "z": 44.84,
+        "local_y": 83.21
+      }
+    },
+    {
+      "id": "vent_11",
+      "tunnel_id": "tunnel_haymarket",
+      "hk80_coords": {
+        "easting": 833015.55,
+        "northing": 826222.27
+      },
+      "world_pos": {
+        "x": -64.45,
+        "y": 257.33,
+        "z": 177.73,
+        "local_y": 110.33
+      }
+    },
+    {
+      "id": "vent_12",
+      "tunnel_id": "tunnel_haymarket",
+      "hk80_coords": {
+        "easting": 832979.78,
+        "northing": 826253.01
+      },
+      "world_pos": {
+        "x": -100.22,
+        "y": 236.51,
+        "z": 146.99,
+        "local_y": 89.51
+      }
+    }
+  ]
+}

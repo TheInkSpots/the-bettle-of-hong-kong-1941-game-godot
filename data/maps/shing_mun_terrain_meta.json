@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "mission_02_shing_mun_redoubt",
+  "source_dataset": "Hong Kong Lands Department 5m DTM (Whole_HK_DTM_5m.zip)",
+  "crs": "EPSG:2326 (Hong Kong 1980 Grid)",
+  "vertical_datum": "Hong Kong Principal Datum (HKPD)",
+  "origin_hk80": {
+    "easting": 833080.0,
+    "northing": 826400.0
+  },
+  "bounds_hk80": {
+    "easting_min": 832780.0,
+    "easting_max": 833380.0,
+    "northing_min": 826100.0,
+    "northing_max": 826700.0
+  },
+  "world_bounds_godot": {
+    "x_min": -300.0,
+    "x_max": 300.0,
+    "z_min": -300.0,
+    "z_max": 300.0
+  },
+  "size_m": 600.0,
+  "resolution": 513,
+  "pixel_spacing_m": 1.171875,
+  "min_elevation_m": 147.0,
+  "max_elevation_m": 323.0,
+  "height_scale_m": 176.0,
+  "vertical_precision_mm": 2.686,
+  "files": {
+    "heightmap_png_16bit": "res://assets/terrain/shing_mun_heightmap_513.png",
+    "heightmap_r16_le": "res://assets/terrain/shing_mun_heightmap_513.r16",
+    "dtm_5m_ascii_clip": "res://assets/terrain/shing_mun_dtm_5m_clip.asc",
+    "preview_shaded_png": "res://assets/terrain/shing_mun_preview_shaded.png",
+    "fortifications_json": "res://data/maps/fortifications_shing_mun.json"
+  },
+  "godot_import_notes": {
+    "terrain_y_offset_absolute_hkpd": 147.0,
+    "terrain_y_offset_local_zero": 0.0,
+    "height_scale": 176.0,
+    "vertex_spacing": 1.171875,
+    "bit_depth": 16,
+    "png_byte_order": "big-endian unsigned uint16",
+    "r16_byte_order": "little-endian unsigned uint16"
+  }
+}

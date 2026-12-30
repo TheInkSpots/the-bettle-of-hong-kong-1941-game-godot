@@ -1,0 +1,108 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/shing_mun_loader.gd" id="1_loader"]
+[ext_resource type="Script" path="res://scripts/terrain/heightmap_terrain.gd" id="2_terrain"]
+[ext_resource type="Script" path="res://scripts/camera/tactical_camera.gd" id="3_camera"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Night"]
+sky_top_color = Color(0.03, 0.05, 0.1, 1)
+sky_horizon_color = Color(0.09, 0.13, 0.2, 1)
+ground_bottom_color = Color(0.04, 0.05, 0.07, 1)
+ground_horizon_color = Color(0.08, 0.1, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_Night"]
+sky_material = SubResource("SkyMat_Night")
+
+[sub_resource type="Environment" id="Env_Night"]
+background_mode = 2
+sky = SubResource("Sky_Night")
+ambient_light_source = 2
+ambient_light_color = Color(0.18, 0.24, 0.34, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 4
+fog_enabled = true
+fog_light_color = Color(0.08, 0.11, 0.17, 1)
+fog_density = 0.0016
+
+[sub_resource type="NavigationMesh" id="NavMesh_ShingMun"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 3
+cell_size = 0.5
+cell_height = 0.25
+agent_height = 1.75
+agent_radius = 0.5
+agent_max_climb = 0.5
+agent_max_slope = 40.0
+
+[node name="ShingMunRedoubt" type="Node3D"]
+script = ExtResource("1_loader")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Night")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.383022, -0.426323, 0, 0.743145, 0.669131, 0.573576, -0.54812, 0.608761, 0, 420, 0)
+light_color = Color(0.68, 0.78, 0.98, 1)
+light_energy = 0.68
+shadow_enabled = true
+directional_shadow_max_distance = 750.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_ShingMun")
+
+[node name="HeightmapTerrain" type="Node3D" parent="NavigationRegion3D"]
+script = ExtResource("2_terrain")
+
+[node name="Fortifications" type="Node3D" parent="."]
+
+[node name="VentShafts" type="Node3D" parent="."]
+
+[node name="TunnelOverlay" type="Node3D" parent="."]
+
+[node name="TacticalCamera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 245, 70)
+script = ExtResource("3_camera")
+
+[node name="Camera3D" type="Camera3D" parent="TacticalCamera"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 172, 144)
+current = true
+fov = 52.0
+near = 0.5
+far = 2000.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopLeft" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 560.0
+offset_bottom = 112.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopLeft"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/TopLeft/VBox"]
+layout_mode = 2
+text = "Mission 2: Breach in the Dark - Shing Mun Redoubt (9 Dec 1941)"
+
+[node name="ControlsLabel" type="Label" parent="HUD/TopLeft/VBox"]
+layout_mode = 2
+text = "WASD/Arrows: Pan  |  Q/E or RMB: Rotate  |  Scroll: Zoom"
+
+[node name="StatusLabel" type="Label" parent="HUD/TopLeft/VBox"]
+layout_mode = 2
+text = "Tunnels [T/Tab]: ON  |  Firing Arcs [F]: ON  |  Lighting [L]: NIGHT (9 Dec 1941)"
+
+[node name="BottomLeft" type="PanelContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -48.0
+offset_right = 620.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="CursorLabel" type="Label" parent="HUD/BottomLeft"]
+layout_mode = 2
+text = "Move cursor over terrain for HK1980 Grid (EPSG:2326) & HKPD elevation"
